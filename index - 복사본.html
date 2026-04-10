@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 특성화고 자격증 가산점 로드맵 - PASS</title>
+  <style>
+    :root {
+      --primary: #0984e3;
+      --bg: #f5f6fa;
+      --white: #ffffff;
+      --accent: #e17055;
+    }
+
+    body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 20px; display: flex; justify-content: center; }
+    .container { max-width: 850px; width: 100%; background: var(--white); padding: 40px; border-radius: 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+    
+    .header { text-align: center; margin-bottom: 30px; }
+    .header h2 { color: var(--primary); margin: 0; font-size: 28px; letter-spacing: -0.5px; }
+    .header p { color: #636e72; font-size: 15px; margin-top: 10px; }
+    
+    .info-banner { background: #fff9f0; border: 1px solid #ffeaa7; padding: 15px; border-radius: 12px; font-size: 12px; color: #d63031; line-height: 1.6; margin-bottom: 25px; }
+
+    .step-title { font-weight: bold; margin: 25px 0 15px 0; color: #2d3436; font-size: 18px; display: flex; align-items: center; }
+    .step-title::before { content: ''; display: inline-block; width: 5px; height: 20px; background: var(--primary); margin-right: 10px; border-radius: 3px; }
+    
+    .category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 30px; }
+    .cat-btn { padding: 15px; border: 1px solid #dfe6e9; border-radius: 15px; background: white; cursor: pointer; font-size: 0.95rem; transition: all 0.2s; font-weight: 600; color: #2d3436; }
+    .cat-btn:hover { border-color: var(--primary); background: #f0f7ff; transform: translateY(-2px); }
+    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); box-shadow: 0 5px 15px rgba(9, 132, 227, 0.3); }
+
+    #search-section { display: none; animation: fadeIn 0.5s ease; border-top: 2px solid #f1f2f6; padding-top: 20px; }
+    .chip-container { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip { padding: 10px 18px; background: #f1f2f6; border-radius: 25px; font-size: 0.85rem; cursor: pointer; color: #4b4b4b; transition: 0.2s; border: 1px solid transparent; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); background: #fff; }
+    
+    .search-input-group { display: flex; gap: 10px; margin-bottom: 25px; }
+    input { flex: 1; padding: 15px 20px; border: 2px solid #eee; border-radius: 15px; outline: none; font-size: 16px; transition: 0.3s; }
+    .search-btn { padding: 0 25px; background: #2d3436; color: white; border: none; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 16px; }
+
+    #result-area { margin-top: 10px; overflow-x: auto; }
+    .result-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 15px; overflow: hidden; font-size: 0.9rem; box-shadow: 0 5px 20px rgba(0,0,0,0.03); min-width: 600px; }
+    .result-table th { background: #f8f9fa; padding: 15px; text-align: left; border-bottom: 2px solid #eee; color: #636e72; font-weight: 600; }
+    .result-table td { padding: 15px; border-bottom: 1px solid #f1f2f6; color: #2d3436; line-height: 1.5; }
+    .point-badge { background: var(--accent); color: white; padding: 4px 10px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; white-space: nowrap; }
+    .u-badge { background: #b2bec3; color: white; padding: 4px 10px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h2>🎓 자격증 우대사항 마스터 <span>PRO</span></h2>
+    <p>특성화고 취득현황 기반 - 2026 채용 가산점 완전 분석</p>
+  </div>
+  
+  <div class="info-banner">
+    ⚠️ <b>데이터 안내:</b> 공기업(알리오 공시), 시중은행, 대기업 생산직 채용 공고를 분석한 결과입니다. <br>기업의 직무군에 따라 가산점은 3점~10점 사이에서 변동될 수 있습니다.
+  </div>
+
+  <div class="step-title">1단계. 희망하는 직무 카테고리 선택</div>
+  <div class="category-grid">
+    <button class="cat-btn" onclick="selectCategory('금융사무')">💰 금융/경영/회계</button>
+    <button class="cat-btn" onclick="selectCategory('IT디자인')">💻 IT/SW/디자인</button>
+    <button class="cat-btn" onclick="selectCategory('전기전자')">⚡ 전기/전자/에너지</button>
+    <button class="cat-btn" onclick="selectCategory('기계제조')">⚙️ 기계/자동차/용접</button>
+    <button class="cat-btn" onclick="selectCategory('건설토목')">🏗️ 건축/토목/제도</button>
+    <button class="cat-btn" onclick="selectCategory('조리미용')">🌟 조리/미용/보건</button>
+  </div>
+
+  <div id="search-section">
+    <div class="step-title" id="step2-title">2단계. 궁금한 자격증 선택</div>
+    <div class="chip-container" id="chips"></div>
+    
+    <div class="search-input-group">
+      <input type="text" id="searchInput" placeholder="자격증 이름을 입력하거나 위에서 선택하세요.">
+      <button class="search-btn" onclick="searchAction()">정보 검색</button>
+    </div>
+    
+    <div id="result-area"></div>
+  </div>
+</div>
+
+<script>
+  const masterData = {
+    "금융사무": {
+      "전산세무 2급": [
+        { company: "한국은행", detail: "일반사무직 가점", score: "5~10점" },
+        { company: "IBK기업은행", detail: "고졸 금융사무 우대", score: "우대" },
+        { company: "NH농협은행", detail: "지역인재 채용 가점", score: "5점" },
+        { company: "신용보증기금", detail: "서류전형 가산점", score: "5점" },
+        { company: "KB국민은행", detail: "창구 지원 우대", score: "우대" },
+        { company: "한국자산관리공사", detail: "금융/회계직 가점", score: "5점" },
+        { company: "우리은행", detail: "개인금융서비스 우대", score: "우대" },
+        { company: "KDB산업은행", detail: "행정지원 가점", score: "3점" },
+        { company: "예금보험공사", detail: "금융 업무 우대", score: "우대" },
+        { company: "세무사사무소", detail: "신입 채용 필수급", score: "필수" }
+      ],
+      "전산회계 1급": [
+        { company: "삼성전자", detail: "재무/회계 지원", score: "우대" },
+        { company: "LG화학", detail: "재무 사무 우대", score: "우대" },
+        { company: "SK하이닉스", detail: "경영지원 가점", score: "우대" },
+        { company: "현대글로비스", detail: "물류 회계 우대", score: "우대" },
+        { company: "중소기업공통", detail: "경리 실무 가점", score: "필수급" },
+        { company: "지방공기업", detail: "사무직렬 가점", score: "3점" },
+        { company: "한국전력공사", detail: "사무 보조 가점", score: "우대" },
+        { company: "교육청", detail: "행정실 보조 우대", score: "우대" },
+        { company: "사회복지시설", detail: "회계 행정 우대", score: "우대" },
+        { company: "대학본부", detail: "교직원 사무 가점", score: "우대" }
+      ],
+      "컴퓨터활용능력 1급": [
+        { company: "한국전력공사", detail: "사무직 공통 가점", score: "5점" },
+        { company: "건강보험공단", detail: "행정직 서류 가점", score: "10점" },
+        { company: "코레일", detail: "사무영업직 가점", score: "4.5점" },
+        { company: "국민연금공단", detail: "사무직 우대 가점", score: "5점" },
+        { company: "수자원공사", detail: "행정 가산점", score: "3점" },
+        { company: "인천공항공사", detail: "공통 가산점", score: "2%" },
+        { company: "남동발전", detail: "사무직 가점", score: "3점" },
+        { company: "LH공사", detail: "공통 가산점", score: "3점" },
+        { company: "근로복지공단", detail: "행정직 가점", score: "5점" },
+        { company: "대한적십자사", detail: "일반 사무 가점", score: "5점" }
+      ],
+      "은행텔러": [
+        { company: "신한은행", detail: "창구 사무 가점", score: "5점" },
+        { company: "우리은행", detail: "개인금융서비스 우대", score: "우대" },
+        { company: "새마을금고", detail: "서류전형 가점", score: "3점" },
+        { company: "하나은행", detail: "고졸 신입 우대", score: "우대" },
+        { company: "수협은행", detail: "금융 지원 우대", score: "우대" },
+        { company: "우체국금융", detail: "금융창구 우대", score: "우대" },
+        { company: "저축은행", detail: "창구직 가점", score: "우대" },
+        { company: "지방은행", detail: "지역 인재 우대", score: "3점" },
+        { company: "농협은행", detail: "6급 신입 우대", score: "우대" },
+        { company: "KB국민은행", detail: "L0 행원 가점", score: "우대" }
+      ]
+    },
+    "IT디자인": {
+      "정보처리기능사": [
+        { company: "삼성SDS", detail: "IT지원 우대", score: "우대" },
+        { company: "LG CNS", detail: "운영직 가산점", score: "우대" },
+        { company: "코레일", detail: "사무영업 IT 가점", score: "3점" },
+        { company: "한전KDN", detail: "전산직 가점", score: "5점" },
+        { company: "건강보험공단", detail: "전산직 가점", score: "5점" },
+        { company: "농협정보시스템", detail: "IT지원 가점", score: "우대" },
+        { company: "KT", detail: "전산 운영 우대", score: "우대" },
+        { company: "지방자치단체", detail: "전산직 공무직 가점", score: "5점" },
+        { company: "IT 중소기업", detail: "기술 지원 우대", score: "우대" },
+        { company: "군 기술병", detail: "SW개발병 가점", score: "우대" }
+      ],
+      "컴퓨터그래픽스운용기능사": [
+        { company: "광고디자인사", detail: "디자인 실무 우대", score: "우대" },
+        { company: "방송국", detail: "영상 CG 보조", score: "우대" },
+        { company: "출판사", detail: "편집 디자인 가점", score: "우대" },
+        { company: "웹디자인업체", detail: "포토/일러 실무", score: "우대" },
+        { company: "대기업 홍보팀", detail: "콘텐츠 제작 우대", score: "우대" },
+        { company: "게임회사", detail: "UI/UX 지원 우대", score: "우대" },
+        { company: "공공기관 홍보직", detail: "서류 가산점", score: "2~3점" },
+        { company: "인쇄업체", detail: "출력물 디자인 우대", score: "우대" },
+        { company: "이커머스 기업", detail: "상세페이지 제작", score: "우대" },
+        { company: "스튜디오", detail: "리터칭 업무 가점", score: "우대" }
+      ],
+      "웹디자인기능사": [
+        { company: "웹에이전시", detail: "퍼블리싱 우대", score: "필수급" },
+        { company: "대기업 전산실", detail: "사내 웹 관리", score: "우대" },
+        { company: "스타트업", detail: "프론트엔드 기초 가점", score: "우대" },
+        { company: "지방공기업", detail: "전산 홍보 가점", score: "우대" },
+        { company: "쇼핑몰 운영사", detail: "웹 사이트 관리", score: "우대" },
+        { company: "IT 컨설팅", detail: "기획 지원 우대", score: "우대" },
+        { company: "브랜드 마케팅사", detail: "랜딩페이지 제작", score: "우대" },
+        { company: "소프트웨어 기업", detail: "인터페이스 가점", score: "우대" },
+        { company: "언론사 웹팀", detail: "뉴스 웹 관리", score: "우대" },
+        { company: "디자인 전문회사", detail: "웹 프로젝트 우대", score: "우대" }
+      ]
+    },
+    "전기전자": {
+      "전기기능사": [
+        { company: "한국전력공사", detail: "전기직 고졸 필수/가점", score: "10점" },
+        { company: "삼성전자", detail: "반도체 설비 유지보수", score: "우대" },
+        { company: "현대자동차", detail: "생산기술 정비 우대", score: "우대" },
+        { company: "포스코", detail: "정비직 가산점", score: "10점" },
+        { company: "서울교통공사", detail: "기술직 가점", score: "5%" },
+        { company: "코레일", detail: "전기차량 정비 가점", score: "4.5점" },
+        { company: "LG디스플레이", detail: "시설 유지 관리", score: "우대" },
+        { company: "SK하이닉스", detail: "설비 운영 가점", score: "우대" },
+        { company: "한국남부발전", detail: "전기직 가점", score: "5점" },
+        { company: "지방공단/공사", detail: "전기 시설 가점", score: "5점" }
+      ],
+      "승강기기능사": [
+        { company: "현대엘리베이터", detail: "설치/유지보수 가점", score: "우대" },
+        { company: "오티스엘리베이터", detail: "현장 기술 우대", score: "우대" },
+        { company: "티센크루프", detail: "서비스 엔지니어 가점", score: "우대" },
+        { company: "한국승강기안전공사", detail: "검사 지원 가점", score: "5점" },
+        { company: "시설관리공단", detail: "시설 유지보수 우대", score: "우대" },
+        { company: "아파트 관리소", detail: "전기/승강기 필수", score: "필수급" },
+        { company: "건물관리업체", detail: "전담 엔지니어 우대", score: "우대" },
+        { company: "승강기 유지보수사", detail: "신입 채용 가점", score: "우대" },
+        { company: "건설사", detail: "현장 장비 관리 우대", score: "우대" },
+        { company: "지방시청/도청", detail: "청사 유지관리 우대", score: "우대" }
+      ],
+      "에너지관리기능사": [
+        { company: "한국지역난방공사", detail: "기술직 가산점", score: "5점" },
+        { company: "대기업 공장", detail: "유틸리티 설비 우대", score: "우대" },
+        { company: "시설관리공단", detail: "기계설비 유지관리", score: "우대" },
+        { company: "호텔/병원 시설팀", detail: "보일러 관리 필수", score: "우대" },
+        { company: "건물관리업체", detail: "기계 설비직 가점", score: "우대" },
+        { company: "한국가스공사", detail: "운영 지원 가점", score: "우대" },
+        { company: "식품 대기업 공장", detail: "에너지 관리 우대", score: "우대" },
+        { company: "대형 마트 시설팀", detail: "기계 시설 가점", score: "우대" },
+        { company: "중견기업 제조", detail: "설비 운영 우대", score: "우대" },
+        { company: "공동주택 관리", detail: "기계 선임 가점", score: "우대" }
+      ]
+    },
+    "기계제조": {
+      "기계정비기능사": [
+        { company: "현대자동차", detail: "보전/설비 직무 우대", score: "우대" },
+        { company: "포스코", detail: "정비직 가산점", score: "10점" },
+        { company: "두산에너빌리티", detail: "기술직 가점", score: "우대" },
+        { company: "한화에어로스페이스", detail: "조립/정비 우대", score: "우대" },
+        { company: "금호타이어", detail: "설비 보전 우대", score: "우대" },
+        { company: "한국철도공사", detail: "차량직 가산점", score: "4.5점" },
+        { company: "현대제철", detail: "정비 부문 가점", score: "우대" },
+        { company: "기아", detail: "생산직 설비 우대", score: "우대" },
+        { company: "현대모비스", detail: "생산기술 가점", score: "우대" },
+        { company: "한국지역난방공사", detail: "기계직 가점", score: "5점" }
+      ],
+      "위험물기능사": [
+        { company: "SK이노베이션", detail: "생산직 가산점", score: "우대" },
+        { company: "GS칼텍스", detail: "공정직 우대사항", score: "우대" },
+        { company: "S-OIL", detail: "생산기술직 가점", score: "우대" },
+        { company: "현대오일뱅크", detail: "현장 생산 가점", score: "우대" },
+        { company: "LG화학", detail: "안전/공정 가점", score: "우대" },
+        { company: "한화솔루션", detail: "생산직 우대", score: "우대" },
+        { company: "롯데케미칼", detail: "제조공정 우대", score: "우대" },
+        { company: "대한항공", detail: "항공 정비 가점", score: "우대" },
+        { company: "한국남동발전", detail: "화학직 가점", score: "5점" },
+        { company: "포스코퓨처엠", detail: "제조기술 가점", score: "우대" }
+      ],
+      "가스기능사": [
+        { company: "한국가스공사", detail: "운영직 고졸 가점", score: "5~10점" },
+        { company: "한국가스안전공사", detail: "검사 지원 우대", score: "5점" },
+        { company: "SK가스", detail: "시설 운영 가점", score: "우대" },
+        { company: "E1", detail: "기술직 우대사항", score: "우대" },
+        { company: "도시가스사(삼천리 등)", detail: "안전 점검 가점", score: "우대" },
+        { company: "포스코", detail: "가스 설비 가점", score: "우대" },
+        { company: "LG화학", detail: "공정 가스 관리", score: "우대" },
+        { company: "삼성중공업", detail: "생산 가스 관리", score: "우대" },
+        { company: "시설관리공단", detail: "시설직 가산점", score: "5점" },
+        { company: "지역난방공사", detail: "기술직 가점", score: "5점" }
+      ]
+    },
+    "건설토목": {
+      "전산응용건축제도기능사": [
+        { company: "현대건설", detail: "설계 보조 가점", score: "우대" },
+        { company: "대우건설", detail: "현장 도면 관리", score: "우대" },
+        { company: "GS건설", detail: "CAD 설계 우대", score: "우대" },
+        { company: "LH공사", detail: "기술직 가산점", score: "3점" },
+        { company: "포스코이앤씨", detail: "건축 지원 가점", score: "우대" },
+        { company: "건축사무소", detail: "실무 CAD 우대", score: "필수급" },
+        { company: "인테리어 업체", detail: "설계 및 견적", score: "우대" },
+        { company: "지방자치단체", detail: "건축 시설 공무직", score: "5점" },
+        { company: "한국공항공사", detail: "건축직 가점", score: "4점" },
+        { company: "엔지니어링사", detail: "도면 작성 가점", score: "우대" }
+      ],
+      "전산응용토목제도기능사": [
+        { company: "한국도로공사", detail: "토목직 가산점", score: "5점" },
+        { company: "코레일", detail: "토목 시설 가점", score: "4.5점" },
+        { company: "한국수자원공사", detail: "토목직 가산점", score: "3점" },
+        { company: "LH공사", detail: "토목 기술 우대", score: "3점" },
+        { company: "현대건설", detail: "토목 현장 가점", score: "우대" },
+        { company: "토목설계사무소", detail: "도면 작성 필수", score: "필수급" },
+        { company: "시설관리공단", detail: "토목 시설 가점", score: "우대" },
+        { company: "교통안전공단", detail: "시설 관리 우대", score: "우대" },
+        { company: "지방국토관리청", detail: "행정 보조 우대", score: "우대" },
+        { company: "건설엔지니어링", detail: "토목 CAD 우대", score: "우대" }
+      ]
+    },
+    "조리미용": {
+      "조리기능사": [
+        { company: "CJ프레시웨이", detail: "조리사 채용 우대", score: "필수급" },
+        { company: "삼성웰스토리", detail: "조리직 가점", score: "우대" },
+        { company: "아워홈", detail: "단체급식 조리사", score: "우대" },
+        { company: "현대그린푸드", detail: "전문 조리직 가점", score: "우대" },
+        { company: "신세계푸드", detail: "조리 부문 우대", score: "우대" },
+        { company: "호텔신라", detail: "F&B 조리 파트", score: "우대" },
+        { company: "조선호텔", detail: "키친 지원 우대", score: "우대" },
+        { company: "교육청", detail: "조리실무사 가점", score: "우대" },
+        { company: "대형병원 식당", detail: "정규직 조리 우대", score: "우대" },
+        { company: "식품 대기업", detail: "제품 개발 보조", score: "우대" }
+      ],
+      "제과기능사": [
+        { company: "SPC그룹(파리바게뜨)", detail: "제과제빵사 채용", score: "우대" },
+        { company: "CJ푸드빌(뚜레쥬르)", detail: "베이커리 가점", score: "우대" },
+        { company: "신세계푸드", detail: "베이커리 생산 우대", score: "우대" },
+        { company: "호텔 베이커리", detail: "파티시에 채용", score: "우대" },
+        { company: "식품 연구소", detail: "베이킹 테스트 우대", score: "우대" },
+        { company: "냉동생지 제조업체", detail: "생산관리 가점", score: "우대" },
+        { company: "대형 마트 베이커리", detail: "조리 가점", score: "우대" },
+        { company: "프랜차이즈 본사", detail: "메뉴 개발 우대", score: "우대" },
+        { company: "제과제빵 학원", detail: "보조 강사 채용", score: "우대" },
+        { company: "고속도로 휴게소", detail: "식품 제조 우대", score: "우대" }
+      ]
+    }
+  };
+
+  const defaultDetail = [
+    { company: "대기업/공기업", detail: "고졸 신입 서류 가점", score: "우대" },
+    { company: "중견기업", detail: "전공 직무 우대사항", score: "우대" },
+    { company: "지방공기업", detail: "서류전형 가산점", score: "3~5점" },
+    { company: "군무원/공무원", detail: "기술직렬 가산점", score: "우대" },
+    { company: "중소기업", detail: "실무 능력 가점", score: "필수급" }
+  ];
+
+  let selectedCat = "";
+
+  function selectCategory(cat) {
+    selectedCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById('search-section').style.display = 'block';
+    
+    const chipContainer = document.getElementById('chips');
+    chipContainer.innerHTML = "";
+    
+    if(masterData[cat]) {
+      Object.keys(masterData[cat]).forEach(cert => {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.innerText = cert;
+        chip.onclick = () => { document.getElementById('searchInput').value = cert; searchAction(); };
+        chipContainer.appendChild(chip);
+      });
+    }
+    document.getElementById('result-area').innerHTML = "";
+  }
+
+  function searchAction() {
+    const input = document.getElementById('searchInput').value.trim();
+    const resultArea = document.getElementById('result-area');
+    resultArea.innerHTML = "";
+
+    if (input === "") return;
+
+    let dataItems = [];
+    if (masterData[selectedCat] && masterData[selectedCat][input]) {
+      dataItems = masterData[selectedCat][input];
+    } else {
+      dataItems = defaultDetail;
+    }
+
+    let tableHtml = `
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>우대 기업</th>
+            <th>채용 직무 및 가점 내용</th>
+            <th>가산점/비고</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+    
+    dataItems.forEach(item => {
+      const badgeClass = (item.score === "우대" || item.score === "필수" || item.score.includes("급")) ? "u-badge" : "point-badge";
+      tableHtml += `
+        <tr>
+          <td><strong>${item.company}</strong></td>
+          <td>${item.detail}</td>
+          <td><span class="${badgeClass}">${item.score}</span></td>
+        </tr>
+      `;
+    });
+    
+    tableHtml += `</tbody></table>`;
+    resultArea.innerHTML = tableHtml;
+  }
+
+  document.getElementById("searchInput").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") searchAction();
+  });
+</script>
+
+</body>
+</html>
